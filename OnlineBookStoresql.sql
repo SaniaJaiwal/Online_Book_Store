@@ -53,7 +53,7 @@ COPY Orders(Order_ID, Customer_ID, Book_ID, Order_Date, Quantity, Total_Amount)
 FROM 'C:\Users\Admin\Desktop\OnlineBookStore\Orders.csv'
 CSV HEADER;
 
--- Basic Questions
+-- Basic Queries
 -- 1. Retrieve all books in the "Fiction" genre
 SELECT * FROM Books WHERE genre = 'Fiction';
 
@@ -91,7 +91,7 @@ SELECT * FROM Books WHERE Stock = (SELECT MIN(Stock) FROM Books) LIMIT 1;
 -- 11. Calculate the total revenue generated from all orders
 SELECT SUM(Total_Amount) AS Total_Revenue FROM Orders;
 
--- Advance Questions
+-- Advance Queries
 -- 12. Retrieve the total number of books sold for each genre
 SELECT b.Genre, SUM(o.Quantity) AS Total_Books_Sold
 FROM Orders o
